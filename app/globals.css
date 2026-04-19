@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Palette A — Warm Editorial
+   Neutrals do the work. Accent (amber-rust) is used sparingly.
+   Light mode = default (:root). Dark mode = .dark class
+   (toggled by next-themes).
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  --background: #fafaf9;
+  --surface: #ffffff;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --foreground: #0c0a09;
+  --muted: #44403c;
+  --subtle: #78716c;
+  --accent: #b45309;
+  --accent-hover: #92400e;
+}
+
+.dark {
+  --background: #0c0a09;
+  --surface: #1c1917;
+  --border: #292524;
+  --border-strong: #44403c;
+  --foreground: #fafaf9;
+  --muted: #a8a29e;
+  --subtle: #78716c;
+  --accent: #b45309;
+  --accent-hover: #d97706;
+}
+
+/* Expose the tokens above as Tailwind utilities
+   (bg-background, text-foreground, border-border, font-serif, etc.) */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+}
+
+html {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Selection matches the accent — subtle brand moment. */
+::selection {
+  background: var(--accent);
+  color: #fafaf9;
+}
+
+/* Focus ring uses the accent — for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

@@ -1,0 +1,45 @@
+export const metadata = {
+  title: "Making wallet transactions explain themselves",
+  problem:
+    "Users signed transactions they couldn't read. Support tickets piled up.",
+  tag: "Wallet",
+  thesis:
+    "We translated signed-transaction payloads into plain language. Support tickets dropped 38% in two weeks. Jargon is a liability, not a feature.",
+  status: "published",
+  order: 2,
+};
+
+## Context
+
+A browser-extension wallet with ~120k weekly active users. The team had shipped a feature allowing dapps to request complex, multi-call transactions. Adoption was strong. Complaints were stronger.
+
+## The problem
+
+When a user signed a transaction, the wallet showed them the raw payload — method name, encoded parameters, contract address. For 95% of users, this was indistinguishable from phishing. The top three support tickets that quarter were all variations of &ldquo;is this safe to sign?&rdquo;
+
+## Why it mattered
+
+Every signature a user doesn&rsquo;t understand is one they&rsquo;ll either refuse (lost revenue for partners) or blindly approve (lost trust when it goes wrong). Both outcomes are the wallet&rsquo;s problem, even though the wallet didn&rsquo;t write the transaction.
+
+## The insight
+
+Users don&rsquo;t need to understand the transaction. They need to understand *the consequence*. &ldquo;Swap 1 ETH for ~2300 USDC&rdquo; is readable. &ldquo;Call `exactInputSingle` with [long hex]&rdquo; is not.
+
+## Approach
+
+1. **Translate common contract signatures into plain English at the protocol level** — Uniswap, OpenSea, major lending markets. A small dictionary covers 80%+ of observed traffic.
+2. **Show the consequence first, the payload second.** Expanded detail is still one tap away for power users.
+3. **Mark anything we couldn&rsquo;t translate.** &ldquo;We don&rsquo;t recognize this transaction&rdquo; is more honest than an encoded blob, and nudges the user to be careful.
+
+## Before → after
+
+- **Top support ticket** moved from &ldquo;is this safe to sign?&rdquo; to billing questions (within two weeks).
+- **Signature rate** on partnered protocols rose 11 points without any change to the underlying flow.
+
+## What didn&rsquo;t work
+
+Our first copy said &ldquo;You are swapping 1 ETH for USDC.&rdquo; Users read that as a confirmation — they thought they&rsquo;d already swapped. We rewrote it in the imperative: &ldquo;Swap 1 ETH for USDC.&rdquo; Present tense was the bug.
+
+## Principle
+
+> If the user can&rsquo;t read what they&rsquo;re signing, you shipped a phishing attack with a logo on it.

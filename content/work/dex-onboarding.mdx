@@ -1,0 +1,51 @@
+export const metadata = {
+  title: "Reducing DEX onboarding from 7 steps to 3",
+  problem: "Onboarding had 7 steps. Users dropped at step 3.",
+  tag: "DeFi",
+  thesis:
+    "We removed three steps from onboarding. Completion went from 41% to 67%. The lesson: defaults matter more than features.",
+  status: "published",
+  order: 1,
+};
+
+## Context
+
+A mid-sized DEX serving ~40k active traders monthly. My role was lead UX, working directly with the CEO and two engineers. The product was functional but retention after first trade was under 20%.
+
+## The problem
+
+Onboarding was seven steps: connect wallet, pick network, read terms, sign a permission, fund account, pick a pair, place an order. Funnel data showed 42% of wallets connected and then never signed the permission. The drop happened around the third screen — the first moment users had to make a real decision.
+
+## Why it mattered
+
+Every user who quit at step 3 had already done the hardest part (connecting a wallet) and earned nothing for it. That's a user who will not return. The lost-trader cost was an order of magnitude higher than acquisition cost.
+
+## The insight
+
+The steps weren&rsquo;t confusing one at a time. They were confusing *together*, because each screen asked the user to decide something that didn&rsquo;t need a decision yet. &ldquo;Pick network&rdquo; before you pick a pair is a guess. &ldquo;Sign a permission&rdquo; before you know the size is a blank check.
+
+## Approach
+
+Not &ldquo;simplify the flow.&rdquo; Remove decisions that can be deferred.
+
+1. **Default to the user&rsquo;s connected network.** If they&rsquo;re on Base, start on Base. Let them switch later.
+2. **Fold &ldquo;read terms&rdquo; into the signature.** One tap, not two.
+3. **Sign the permission at the moment of the first trade**, not up front. Contextual consent beats speculative consent.
+
+Three cuts. No new features.
+
+## Before → after
+
+| | Before | After |
+| --- | --- | --- |
+| Steps to first trade | 7 | 3 |
+| Completion (wallet connect → first trade) | 41% | 67% |
+| Average time-to-trade | 4m 20s | 1m 35s |
+
+## What didn&rsquo;t work
+
+The first version moved the permission signature to the final step, but it confused users who had trouble reading the signature payload. We had to add a plain-English summary above the signature request. Two weeks of support tickets taught us that.
+
+## Principle
+
+> Every decision a user makes before they need to make it is a tax on the people most likely to leave.
